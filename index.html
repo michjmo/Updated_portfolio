@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Michelle J Morales Portfolio</title>
+
+  <!-- Google Font -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- AOS Animation Library -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/aos@2.3.1/dist/aos.css"
+  />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- THEME TOGGLE -->
+  <div class="theme-toggle">
+    <button
+      id="toggle-theme"
+      class="toggle-container"
+      title="Toggle Light/Dark"
+    >
+      <div class="toggle-handle"></div>
+    </button>
+  </div>
+
+  <!-- NAV -->
+  <nav data-aos="fade-left">
+    <a href="#about">About</a>
+    <a href="#portfolio">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="wrapper">
+    <!-- HEADER -->
+    <header class="glass-card" data-aos="fade-down">
+      <h1>Michelle J Morales</h1>
+      <p><span id="typewriter"></span></p>
+      <a href="#portfolio" class="btn-glow">View Projects</a>
+    </header>
+
+    <!-- ABOUT -->
+    <section id="about" class="glass-card" data-aos="fade-right">
+      <h2>About Me</h2>
+      <p>Hello, My name is Michelle Morales, and I often go by Lua.</p>
+      <p>
+        I am a tech-driven professional transitioning into the software development field with a solid background in administrative support, customer service, and bookkeeping. I am currently enrolled in the Path2Tech NPower Full Stack Developer Program, where I am gaining hands-on experience in HTML, CSS, JavaScript, React, and Node.js. In addition to my coursework, I am actively pursuing technical certifications to strengthen my knowledge and stay current with industry trends.
+        I have completed several college-level courses and possess a wide range of technical skills, including Microsoft Office, QuickBooks, Adobe Creative Suite, social media management, and more. I bring a well-rounded perspective to every project, supported by my fluency in both English and Spanish. I am passionate about continuous learning, effective problem solving, and making meaningful contributions to the ever-evolving world of technology.
+      </p>
+      <a href="#contact" class="btn-glow">Let's Connect</a>
+
+      <div class="social-icons" data-aos="fade-right">
+        <a
+          href="https://www.linkedin.com/in/michellejmorales/"
+          target="_blank"
+          title="LinkedIn"
+        >
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/174/174857.png"
+            alt="LinkedIn"
+          />
+        </a>
+        <a
+          href="https://github.com/michjmo/"
+          target="_blank"
+          title="GitHub"
+        >
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/733/733553.png"
+            alt="GitHub"
+          />
+        </a>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio" data-aos="zoom-in">
+      <h2 class="section-title">Future Projects</h2>
+      <div class="portfolio" id="project-container">
+        <div class="project glass-card" data-aos="flip-left">
+          <img src="Bookstore.png" alt="Project 1" />
+          <h3>Bookstore Project</h3>
+          <a href="https://michjmo.github.io/Bookstore_manager_project/" class="btn-glow" target="_blank">View</a>
+        </div>
+        <div
+          class="project glass-card"
+          data-aos="flip-left"
+          data-aos-delay="100"
+        >
+          <img src="pro2.jpg" alt="Project 2" />
+          <h3>Project TBD</h3>
+          <a href="#" class="btn-glow">View</a>
+        </div>
+        <div
+          class="project glass-card"
+          data-aos="flip-left"
+          data-aos-delay="200"
+        >
+          <img src="pro3.jpg" alt="Project 3" />
+          <h3>Project TBD</h3>
+          <a href="#" class="btn-glow">View</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="glass-card" data-aos="fade-left">
+      <h2>Contact Me</h2>
+      <form
+        id="contact-form"
+        action="https://formspree.io/f/xjkorndy"
+        method="POST"
+      >
+        <input
+          type="text"
+          name="name"
+          id="name"
+          placeholder="Your Name"
+          required
+        />
+        <input
+          type="email"
+          name="email"
+          id="email"
+          placeholder="Your Email"
+          required
+        />
+        <textarea
+          name="message"
+          id="message"
+          rows="5"
+          placeholder="Your Message"
+          required
+        ></textarea>
+        <div id="form-errors"></div>
+        <button type="submit" class="btn-glow">Send Message</button>
+      </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>&copy; © 2025 Michelle J Morales • All Rights Reserved </p>
+    </footer>
+  </div>
+
+  <!-- AOS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 800 });
+  </script>
+
+  <!-- Custom JS -->
+  <script src="scripts/theme.js"></script>
+  <script src="scripts/typewriter.js"></script>
+  <script src="scripts/formValidation.js"></script>
+  <script src="scripts/contactForm.js"></script>
+
+  <div id="root"></div>
+</body>
+</html>

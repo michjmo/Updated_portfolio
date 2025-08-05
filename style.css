@@ -1,0 +1,334 @@
+:root {
+  --bg: #0f0f1a;
+  --light-bg: #f5f5f5;
+
+  --card-bg: rgba(255, 255, 255, 0.1);
+  --light-card: rgba(255, 255, 255, 0.85);
+
+  --accent: #00ffff;
+  --accent-dark: #00ffff;
+  --accent-light: #00aaff;
+  --light-accent: #007acc;
+
+  --text: #eee;
+  --light-text: #111;
+  --white: #fff;
+
+  --shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+}
+
+body {
+  margin: 0;
+  font-family: 'Orbitron', sans-serif;
+  background: linear-gradient(135deg, #0a0a1f, #1a1a40);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+body.light-mode {
+  background: var(--light-bg);
+  color: var(--light-text);
+}
+
+.wrapper {
+  padding: 20px;
+}
+
+/* Typography */
+header h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+}
+
+.section-title {
+  text-align: center;
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  margin-bottom: 30px;
+}
+
+/* Navigation */
+nav {
+  text-align: center;
+  margin: 20px 0;
+}
+
+nav a {
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: color 0.3s;
+  color: var(--accent);
+}
+
+nav a:hover {
+  color: #fff;
+}
+
+body.light-mode nav a {
+  color: var(--light-accent);
+}
+
+body.light-mode nav a:hover {
+  color: var(--light-text);
+}
+
+/* Glass Cards */
+.glass-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 40px 30px;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  transition: background 0.4s, box-shadow 0.4s;
+}
+
+body.light-mode .glass-card {
+  background: var(--light-card);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* Portfolio Grid */
+.portfolio {
+  display: grid;
+  gap: 30px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.project img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.project h3 {
+  margin: 15px 0;
+}
+
+/* Forms */
+form {
+  max-width: 600px;
+  margin: auto;
+}
+
+:is(input, textarea) {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--white);
+}
+
+:is(input, textarea)::placeholder {
+  color: #bbb;
+}
+
+body.light-mode :is(input, textarea) {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--light-text);
+}
+
+body.light-mode :is(input, textarea)::placeholder {
+  color: #888;
+}
+
+/* Buttons */
+button,
+.btn-glow {
+  display: inline-block;
+  padding: 12px 25px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: 2px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  font-weight: bold;
+  text-transform: uppercase;
+  position: relative;
+  cursor: pointer;
+  transition: 0.4s ease-in-out;
+}
+
+.btn-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  opacity: 0.1;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+button:hover,
+.btn-glow:hover {
+  background: var(--accent);
+  color: #000;
+  box-shadow: var(--shadow);
+}
+
+body.light-mode button,
+body.light-mode .btn-glow {
+  color: var(--light-accent);
+  border-color: var(--light-accent);
+}
+
+body.light-mode button:hover,
+body.light-mode .btn-glow:hover {
+  background: var(--light-accent);
+  color: #fff;
+}
+
+/* THEME TOGGLE STYLES */
+.theme-toggle {
+  position: fixed;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  z-index: 1000;
+}
+
+.toggle-container {
+  width: 60px;
+  height: 30px;
+  background: var(--accent-dark);
+  border-radius: 15px;
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.toggle-container.on {
+  background: var(--accent-light);
+  justify-content: flex-end;
+}
+
+.toggle-handle {
+  width: 24px;
+  height: 24px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.3s;
+}
+
+/* TYPEWRITER FIX */
+#typewriter {
+  display: inline-block;
+  white-space: nowrap;
+  min-width: 24ch;
+}
+
+/* Social Icons */
+.social-icons {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.social-icons img {
+  width: 32px;
+  height: 32px;
+  filter: drop-shadow(0 0 5px var(--accent));
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.social-icons a:hover img {
+  transform: scale(1.2) rotate(3deg);
+  filter: drop-shadow(0 0 8px var(--accent));
+}
+
+body.light-mode .social-icons img {
+  filter: drop-shadow(0 0 5px var(--light-accent));
+}
+
+body.light-mode .social-icons a:hover img {
+  filter: drop-shadow(0 0 8px var(--light-accent));
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #999;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.light-mode footer {
+  color: #444;
+  border-top: 1px solid #ccc;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+  header h1 {
+    font-size: 2.2rem;
+  }
+  .btn-glow {
+    font-size: 0.9rem;
+    padding: 10px 20px;
+  }
+  .theme-toggle {
+    top: auto;
+    bottom: 20px;
+    transform: none;
+  }
+  .toggle-container {
+    width: 50px;
+    height: 26px;
+  }
+}
+
+@media screen and (max-width: 380px) {
+  header h1 {
+    font-size: 1.8rem;
+  }
+  .section-title {
+    font-size: 1.4rem;
+  }
+  .portfolio {
+    grid-template-columns: 1fr;
+  }
+  .btn-glow {
+    width: 100%;
+    padding: 10px;
+  }
+  .theme-toggle {
+    bottom: 15px;
+  }
+  .toggle-container {
+    width: 40px;
+    height: 22px;
+  }
+}
+.toggle-container {
+  width: 60px;
+  height: 30px;
+  background: var(--accent-dark);
+  border-radius: 15px;
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.toggle-container.on {
+  background: var(--accent-light);
+  justify-content: flex-end;
+}
+
+.toggle-handle {
+  width: 24px;
+  height: 24px;
+  background: #fff;
+  border-radius: 50%;
+}
